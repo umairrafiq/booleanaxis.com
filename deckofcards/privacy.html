@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck of Cards — Privacy Policy</title>
+<meta name="description" content="Privacy policy for the Deck of Cards app by Boolean Axis.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><img src="../favicon.svg" alt=""><a href="/">Boolean Axis</a></header>
+  <nav class="app" aria-label="Deck of Cards">
+    <a href="./">Deck of Cards</a>
+    <a href="play/">Play in the browser</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html" aria-current="page">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+  <h1>Deck of Cards — Privacy Policy</h1>
+  <p class="meta">Effective 4 December 2026</p>
+
+  <p>Deck of Cards is a card table you share with other people, published by Boolean Axis for Android, iPhone
+  and the web. To share a table, the game has to keep the table somewhere everyone can reach. This policy says
+  exactly what that is, who can see it, and how long it is kept. There are no ads, no analytics and no
+  tracking.</p>
+
+  <h2>No sign-up</h2>
+  <p>You never give us an email address, phone number or password. When you first open the game it creates an
+  <strong>anonymous account</strong> with Google's Firebase Authentication: a random identifier for this copy
+  of the game, used so that only you can see your own cards. It is not linked to who you are.</p>
+
+  <h2>What is kept, and who sees it</h2>
+  <p>Each table ("room") is stored in Google's Firebase Realtime Database, in the United States. A room holds:</p>
+  <ul>
+    <li>The <strong>name and colour</strong> you chose for yourself, and whether you are online. Everyone at the table sees them.</li>
+    <li>The <strong>cards</strong>: what is on the table, how many cards each player holds, and the history of moves (the last 300). Everyone at the table sees these. <strong>The cards in your hand are visible only to you</strong>, and to a partner you agree to share your hand with.</li>
+    <li>The face-down <strong>deck</strong>, kept where no player can read it. Only the game's own dealer service sees its order.</li>
+    <li><strong>Chat messages</strong> (the last 100), reactions, and the <strong>score pad</strong>. Everyone at the table sees them.</li>
+    <li>The room's <strong>PIN</strong>, if it has one. Only the room's moderator can read it.</li>
+  </ul>
+  <p>If you tick <em>List it publicly</em> or use <em>Play online now</em>, the room's name and how many people are
+  in it are shown to every player in the lobby. Anyone who knows a room's name, and its PIN if it has one,
+  can join it, so don't put anything private in a room name or chat.</p>
+
+  <h2>Voice chat</h2>
+  <p>Voice chat is off until you tap 🎤, and the game asks for your microphone only then. Your voice goes
+  <strong>directly between the devices</strong> of the people in voice at that table (WebRTC). It does not pass
+  through or get stored on any Boolean Axis or Firebase server, and it is never recorded. To set up those direct
+  connections, the devices exchange network addresses through the room, and may ask Google's public STUN servers
+  for their own address.</p>
+
+  <h2>Reports</h2>
+  <p>If you report a player, your report (what you write, the room's name, and both players' anonymous
+  identifiers) is stored so that we can review it. Reports are not visible to other players.</p>
+
+  <h2>How long</h2>
+  <ul>
+    <li>A room, with everything in it, is <strong>deleted automatically after 30 days</strong> in which nobody has played in it.</li>
+    <li>The history keeps the last 300 moves and the chat the last 100 messages; older ones are removed after a day.</li>
+    <li>Reports are kept for up to a year.</li>
+  </ul>
+
+  <h2 id="deleting-your-data">Deleting your data</h2>
+  <p>In the game's lobby, <em>Delete my data</em> deletes your anonymous account and everything the game keeps
+  on your device. Your name stays in the rooms you played in until they are deleted (see above). To have it
+  removed sooner, email <a href="mailto:support@booleanaxis.com?subject=Deck%20of%20Cards%20data">support@booleanaxis.com</a>
+  with the room names, and we will delete it within 30 days. Uninstalling the app removes everything it keeps on your device.</p>
+
+  <h2>Service providers</h2>
+  <p>Google (Firebase Authentication and Realtime Database) stores the rooms for us and, like any web service,
+  sees your device's IP address when the game connects. Google's terms:
+  <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>. We do not sell
+  or share your information with anyone else.</p>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><strong>Internet</strong>: to reach the shared table.</li>
+    <li><strong>Microphone</strong>: only for voice chat, only after you tap 🎤.</li>
+    <li><strong>Vibration</strong>: a short buzz when it is your turn.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Deck of Cards has chat and voice with other players, so it is not directed at children under 13, and we do
+  not knowingly collect information from them. Families playing together can use a private room with a PIN.</p>
+
+  <h2>Changes</h2>
+  <p>If a future version uses information differently, we will update this policy before that version is
+  released and change the date above.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy or the game: <a href="mailto:support@booleanaxis.com">support@booleanaxis.com</a>.</p>
+
+  <footer>&copy; 2026 Boolean Axis · <a href="./">Deck of Cards</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="support.html">Support</a></footer>
+</div>
+</body>
+</html>
