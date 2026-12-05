@@ -2,295 +2,405 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boolean Axis — small apps for everyday life</title>
-<meta name="description" content="Boolean Axis makes small, friendly apps with no ads and no tracking. Coming soon to Google Play: Drive Ready and Float Weather.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boolean Axis — small apps, thoughtfully made</title>
+<meta name="description" content="Boolean Axis makes small, focused apps with no ads and no tracking. Coming soon to Google Play: Drive Ready, Float Weather and Deck of Cards.">
 <meta property="og:title" content="Boolean Axis">
-<meta property="og:description" content="Small, friendly apps with no ads and no tracking. Drive Ready and Float Weather are coming soon to Google Play.">
+<meta property="og:description" content="Small, focused apps with no ads and no tracking. Drive Ready, Float Weather and Deck of Cards are coming soon to Google Play.">
 <meta property="og:url" content="https://booleanaxis.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://booleanaxis.com/assets/apps/fw-1-home.jpg">
-<meta name="theme-color" content="#f7f3ea">
+<meta name="theme-color" content="#07051a">
+<meta name="color-scheme" content="dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-  /* Brand colours come from the cube: violet top, cyan left (0), pink right (1), on ink. */
   :root {
-    --ink: #14102a; --paper: #f7f3ea; --card: #fffdf8; --muted: #5d5870;
-    --violet: #b026ff; --cyan: #00c8e6; --pink: #ff2a7a; --sun: #ffc83d;
-    --road: #c8643c; --sky: #4f8df5;
-    --lift: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink), 3px 3px 0 var(--ink), 4px 4px 0 var(--ink),
-            5px 5px 0 var(--ink), 6px 6px 0 var(--ink);
-    --lift-hi: 1px 1px 0 var(--ink), 2px 2px 0 var(--ink), 3px 3px 0 var(--ink), 4px 4px 0 var(--ink),
-            5px 5px 0 var(--ink), 6px 6px 0 var(--ink), 7px 7px 0 var(--ink), 8px 8px 0 var(--ink),
-            9px 9px 0 var(--ink), 10px 10px 0 var(--ink);
+    --bg: #07051a; --fg: #f4f1ff; --muted: #a9a3c7; --line: rgba(255,255,255,.12);
+    --violet: #b026ff; --cyan: #22d8f0; --pink: #ff2a7a; --sun: #ffc94d;
+    --glass: rgba(255,255,255,.055);
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; overflow-x: clip; }
-  body { margin: 0; background: var(--paper); color: var(--ink);
-         font: 600 17px/1.6 Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
-         background-image: radial-gradient(rgba(20,16,42,.09) 1.2px, transparent 1.3px); background-size: 24px 24px; }
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--fg); font: 400 16px/1.6 Sora, system-ui, -apple-system, "Segoe UI", sans-serif;
+         -webkit-font-smoothing: antialiased; overflow-x: hidden; }
   a { color: inherit; }
   img { display: block; max-width: 100%; }
-  .wrap { width: min(1140px, 92vw); margin: 0 auto; }
-  .block { background: var(--card); border: 3px solid var(--ink); border-radius: 22px; box-shadow: var(--lift); }
-  .btn { display: inline-flex; align-items: center; gap: .5rem; font-weight: 900; text-decoration: none;
-         padding: .7rem 1.3rem; border: 3px solid var(--ink); border-radius: 999px; background: var(--sun);
-         box-shadow: 4px 4px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
-  .btn:hover, .btn:focus-visible { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); outline: none; }
-  .btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
-  .btn.ghost { background: var(--card); }
 
-  /* nav */
-  header { position: sticky; top: 12px; z-index: 10; margin-top: 12px; }
-  header .block { display: flex; justify-content: space-between; align-items: center; padding: .5rem .6rem .5rem 1rem; box-shadow: 4px 4px 0 var(--ink); }
-  .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 900; font-size: 1.15rem; letter-spacing: -.01em; }
-  .brand img { width: 34px; height: 34px; }
-  .brand b { color: var(--violet); }
-  nav { display: flex; gap: .4rem; }
-  nav a { text-decoration: none; font-weight: 800; font-size: .92rem; padding: .35rem .85rem; border-radius: 999px; border: 2.5px solid transparent; }
-  nav a:hover { border-color: var(--ink); background: var(--paper); }
+  /* ---------- the 3D world ---------- */
+  #space { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0;
+           background: radial-gradient(ellipse at 50% 55%, #1a0f45 0%, #0b0724 45%, var(--bg) 80%); }
+  .vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+              background: radial-gradient(ellipse at center, transparent 55%, rgba(4,3,14,.75) 100%); }
+  #stage { position: fixed; inset: 0; z-index: 2; perspective: 1100px; perspective-origin: 50% 50%; overflow: hidden; pointer-events: none; }
+  .stop { position: absolute; left: 50%; top: 50%; width: min(1100px, 92vw); transform-style: preserve-3d;
+          will-change: transform, opacity, filter; pointer-events: none; }
+  .stop.live { pointer-events: auto; }
+  #track { position: relative; z-index: -1; }     /* gives the page its scroll length */
+
+  /* ---------- chrome ---------- */
+  header { position: fixed; z-index: 5; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
+           padding: 18px clamp(16px, 4vw, 40px); }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: -.01em; font-size: 1.05rem; }
+  .brand img { width: 30px; height: 30px; }
+  .brand span { font-weight: 300; color: #c48bff; }
+  .navlinks { display: flex; gap: 6px; }
+  .navlinks a { text-decoration: none; font-size: .86rem; color: var(--muted); padding: 7px 14px; border-radius: 999px; border: 1px solid transparent; transition: .2s; }
+  .navlinks a:hover { color: var(--fg); border-color: var(--line); background: var(--glass); }
+  .dots { position: fixed; z-index: 5; right: clamp(10px, 2vw, 26px); top: 50%; transform: translateY(-50%); display: grid; gap: 12px; }
+  .dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: transparent; cursor: pointer; transition: .3s; position: relative; }
+  .dots button.on { background: #fff; transform: scale(1.35); box-shadow: 0 0 12px rgba(196,139,255,.9); }
+  .dots button span { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: .75rem; color: var(--muted); opacity: 0; transition: .2s; pointer-events: none; }
+  .dots button:hover span { opacity: 1; }
+  .hint { position: fixed; z-index: 5; bottom: 22px; left: 50%; transform: translateX(-50%); font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--muted);
+          display: flex; flex-direction: column; align-items: center; gap: 10px; transition: opacity .4s; }
+  .hint i { width: 1px; height: 38px; background: linear-gradient(#fff, transparent); animation: drop 1.8s ease-in-out infinite; transform-origin: top; }
+  @keyframes drop { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+  .progress { position: fixed; z-index: 5; left: 0; bottom: 0; height: 2px; width: 100%; transform-origin: left; transform: scaleX(0);
+              background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink)); }
+
+  /* ---------- type ---------- */
+  .kicker { font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+  .grad { background: linear-gradient(100deg, #7ef3ff 0%, #c48bff 45%, #ff7ab0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1, h2, h3 { margin: 0; letter-spacing: -.035em; line-height: 1.02; font-weight: 600; }
 
   /* hero */
-  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; padding: 5rem 0 4rem; }
-  .eyebrow { display: inline-block; font-weight: 900; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
-             background: var(--cyan); border: 2.5px solid var(--ink); border-radius: 999px; padding: .2rem .8rem; box-shadow: 3px 3px 0 var(--ink); }
-  h1 { font-weight: 900; font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: 1.02; letter-spacing: -.035em; margin: 1.1rem 0 1rem; }
-  h1 .hl { background: linear-gradient(transparent 62%, rgba(255,42,122,.35) 62%); }
-  .hero p { font-size: 1.2rem; color: var(--muted); max-width: 34rem; margin: 0 0 1.8rem; }
-  .ctas { display: flex; gap: .8rem; flex-wrap: wrap; }
-  .stage { perspective: 900px; display: grid; place-items: center; }
-  .cube { width: min(360px, 70vw); transition: transform .3s ease-out; animation: float 6s ease-in-out infinite; }
-  @keyframes float { 50% { translate: 0 -14px; } }
-  .bits { position: relative; }
-  .bit { position: absolute; font: 900 1.4rem/1 ui-monospace, Menlo, monospace; width: 46px; height: 46px; display: grid; place-items: center;
-         border: 3px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); animation: float 5s ease-in-out infinite; }
+  .hero { text-align: center; }
+  .hero h1 { font-size: clamp(3rem, 10vw, 8.4rem); font-weight: 700; margin-top: clamp(150px, 26vh, 260px); }
+  .hero h1 .light { font-weight: 300; }
+  .hero p { font-size: clamp(1.05rem, 2.2vw, 1.4rem); color: var(--muted); margin: 18px auto 0; max-width: 36rem; font-weight: 300; }
 
-  /* section heads */
-  section { padding: 3.5rem 0; }
-  .sh { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
-  h2 { font-weight: 900; font-size: clamp(2rem, 4.6vw, 3rem); letter-spacing: -.03em; line-height: 1.05; margin: 0; }
-  .sh p { margin: .4rem 0 0; color: var(--muted); max-width: 36rem; font-size: 1.08rem; }
+  /* manifesto */
+  .big { font-size: clamp(2.2rem, 6.4vw, 5.4rem); text-align: center; font-weight: 600; }
+  .big em { font-style: normal; font-weight: 300; }
+  .pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .pill { border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+          border-radius: 999px; padding: 9px 18px; font-size: .92rem; }
+  .pill b { color: #7ef3ff; font-weight: 600; margin-right: 6px; }
 
-  /* app showcases */
-  .app { display: grid; grid-template-columns: 1fr 1.05fr; gap: 2.5rem; align-items: center; padding: 2.4rem; margin-bottom: 2.6rem; overflow: hidden; position: relative; }
-  .app.flip { grid-template-columns: 1.05fr 1fr; }
-  .app.flip .info { order: 2; }
-  .app.dr { background: #fff7ec; }
-  .app.fw { background: linear-gradient(160deg, #e7f0ff, #fdf2ff); }
-  .apphead { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
-  .apphead img { width: 76px; height: 76px; border-radius: 20px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-  .apphead h3 { margin: 0; font-weight: 900; font-size: 2rem; letter-spacing: -.02em; line-height: 1.1; }
-  .soon { display: inline-flex; align-items: center; gap: .4rem; margin-top: .3rem; font-weight: 900; font-size: .78rem;
-          letter-spacing: .06em; text-transform: uppercase; background: var(--ink); color: #fff; border-radius: 999px; padding: .2rem .7rem; }
-  .soon i { width: 8px; height: 8px; border-radius: 50%; background: #3ee08f; box-shadow: 0 0 0 0 rgba(62,224,143,.6); animation: ping 1.8s infinite; }
-  @keyframes ping { 70% { box-shadow: 0 0 0 8px rgba(62,224,143,0); } 100% { box-shadow: 0 0 0 0 rgba(62,224,143,0); } }
-  .info > p { font-size: 1.1rem; margin: 0 0 1rem; }
-  .feats { list-style: none; padding: 0; margin: 0 0 1.4rem; display: grid; gap: .45rem; }
-  .feats li { display: flex; gap: .6rem; align-items: start; }
-  .feats li::before { content: ""; flex: none; width: 12px; height: 12px; margin-top: .45rem; border: 2.5px solid var(--ink); border-radius: 4px; background: var(--c, var(--cyan)); transform: rotate(45deg); }
-  .links { display: flex; gap: .5rem; flex-wrap: wrap; }
-  .chip { font-weight: 800; font-size: .88rem; text-decoration: none; padding: .3rem .8rem; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--card); box-shadow: 2px 2px 0 var(--ink); }
-  .chip:hover { background: var(--sun); }
+  /* lineup */
+  .lineup { text-align: center; }
+  .lineup h2 { font-size: clamp(2.2rem, 5.6vw, 4.6rem); margin: 14px 0 36px; }
+  .icons { display: flex; justify-content: center; gap: clamp(18px, 5vw, 60px); flex-wrap: wrap; }
+  .icons a { text-decoration: none; display: grid; justify-items: center; gap: 12px; font-size: .95rem; color: var(--muted); }
+  .icons img { width: clamp(84px, 13vw, 132px); height: auto; border-radius: 28%; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.12);
+               transition: transform .5s cubic-bezier(.2,1.4,.4,1); }
+  .icons a:hover img { transform: translateY(-10px) rotateX(10deg) scale(1.05); }
 
-  /* phones */
-  .phones { position: relative; height: 470px; }
-  .phone { position: absolute; width: 215px; border: 3px solid var(--ink); border-radius: 30px; padding: 7px; background: var(--ink);
-           box-shadow: 8px 8px 0 rgba(20,16,42,.25); transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
-  .phone img { border-radius: 22px; width: 100%; aspect-ratio: 9/16; object-fit: cover; }
-  .phone:nth-child(1) { left: 0; top: 50px; transform: rotate(-8deg); }
-  .phone:nth-child(2) { left: 50%; top: 0; margin-left: -107px; z-index: 2; }
-  .phone:nth-child(3) { right: 0; top: 50px; transform: rotate(8deg); }
-  .phones:hover .phone:nth-child(1) { transform: rotate(-12deg) translate(-14px, 6px); }
-  .phones:hover .phone:nth-child(3) { transform: rotate(12deg) translate(14px, 6px); }
-  .phones:hover .phone:nth-child(2) { transform: translateY(-10px); }
-  .wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 440px) 1fr; gap: 1.4rem; align-items: center; padding: 1rem; background: var(--card); }
-  .wide img { width: 100%; border-radius: 12px; border: 3px solid var(--ink); }
-  .wide strong { font-size: 1.25rem; font-weight: 900; display: block; }
-  .wide span { color: var(--muted); }
+  /* app cards */
+  .card { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(20px, 4vw, 56px); align-items: center;
+          padding: clamp(22px, 4vw, 48px); border-radius: 32px; border: 1px solid var(--line);
+          background: linear-gradient(140deg, rgba(255,255,255,.09), rgba(255,255,255,.02) 60%);
+          backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+          box-shadow: 0 60px 120px -40px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.15); }
+  .card.rev .info { order: 2; }
+  .apphead { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
+  .apphead img { width: 64px; height: 64px; border-radius: 18px; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 12px 30px -8px rgba(0,0,0,.7); }
+  .card h3 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+  .soon { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: #9df5c9; }
+  .soon i { width: 7px; height: 7px; border-radius: 50%; background: #3ee08f; box-shadow: 0 0 0 0 rgba(62,224,143,.6); animation: ping 1.8s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 9px rgba(62,224,143,0); } 100% { box-shadow: 0 0 0 0 rgba(62,224,143,0); } }
+  .card p.lede { font-size: clamp(.98rem, 1.5vw, 1.12rem); color: #d6d1ee; font-weight: 300; margin: 0 0 16px; }
+  .feats { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 8px; font-size: .93rem; color: var(--muted); }
+  .feats li { display: flex; gap: 10px; }
+  .feats li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .6em; border-radius: 50%; background: var(--c, var(--cyan)); box-shadow: 0 0 10px var(--c, var(--cyan)); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: .88rem; font-weight: 600; padding: 10px 18px; border-radius: 999px;
+         border: 1px solid var(--line); background: var(--glass); transition: .2s; }
+  .btn:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); }
+  .btn.primary { background: linear-gradient(100deg, #6a5cff, #b026ff 50%, #ff2a7a); border-color: transparent; box-shadow: 0 10px 30px -8px rgba(176,38,255,.7); }
+  .btn.primary:hover { filter: brightness(1.12); }
 
-  /* values */
-  .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.6rem; }
-  .value { padding: 1.5rem; transition: transform .2s cubic-bezier(.3,1.6,.5,1), box-shadow .2s; }
-  .value:hover { transform: translate(-4px,-4px); box-shadow: var(--lift-hi); }
-  .value .ic { width: 54px; height: 54px; display: grid; place-items: center; font-size: 1.6rem; border: 3px solid var(--ink); border-radius: 16px; background: var(--c); box-shadow: 3px 3px 0 var(--ink); margin-bottom: .9rem; }
-  .value h4 { margin: 0 0 .3rem; font-size: 1.25rem; font-weight: 900; }
-  .value p { margin: 0; color: var(--muted); }
+  .phones { position: relative; height: clamp(300px, 52vh, 500px); perspective: 900px; }
+  .phone { position: absolute; top: 50%; left: 50%; width: clamp(130px, 15vw, 210px); aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden;
+           box-shadow: 0 40px 80px -24px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.16), inset 0 0 0 6px #0b0820;
+           transition: transform .8s cubic-bezier(.2,1,.3,1); background: #0b0820; padding: 6px; }
+  .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+  .phone:nth-child(1) { transform: translate(-50%, -50%) translateX(-62%) translateZ(-120px) rotateY(24deg); }
+  .phone:nth-child(2) { transform: translate(-50%, -50%) translateZ(0); z-index: 2; }
+  .phone:nth-child(3) { transform: translate(-50%, -50%) translateX(62%) translateZ(-120px) rotateY(-24deg); }
+  .phones:hover .phone:nth-child(1) { transform: translate(-50%, -50%) translateX(-82%) translateZ(-60px) rotateY(16deg); }
+  .phones:hover .phone:nth-child(3) { transform: translate(-50%, -50%) translateX(82%) translateZ(-60px) rotateY(-16deg); }
 
-  /* testers */
-  .testers { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; padding: 2.2rem; background: var(--ink); color: #fff; box-shadow: 8px 8px 0 var(--violet); }
-  .testers h2 { color: #fff; }
-  .testers p { color: #c9c3e0; margin: .6rem 0 0; max-width: 40rem; }
-  footer { padding: 3rem 0 3.5rem; text-align: center; color: var(--muted); font-weight: 700; font-size: .92rem; }
-  footer img { width: 210px; margin: 0 auto 1rem; }
-  footer a { text-decoration: none; margin: 0 .4rem; }
-  footer a:hover { text-decoration: underline; }
+  /* principles */
+  .principles h2 { text-align: center; font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 30px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tile { padding: 24px; border-radius: 24px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.015));
+          backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .tile .n { font-size: .75rem; letter-spacing: .2em; color: var(--muted); }
+  .tile h4 { margin: 34px 0 6px; font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; }
+  .tile p { margin: 0; color: var(--muted); font-size: .9rem; font-weight: 300; }
+  .tile .orb { width: 38px; height: 38px; border-radius: 50%; margin-top: 16px;
+               background: radial-gradient(circle at 32% 28%, #fff 0 6%, var(--c) 30%, color-mix(in srgb, var(--c) 40%, #000) 100%); box-shadow: 0 10px 24px -6px var(--c); }
 
-  @media (max-width: 860px) {
-    .hero, .app, .app.flip, .testers { grid-template-columns: 1fr; }
-    .app.flip .info { order: 0; }
-    .hero { padding-top: 3rem; text-align: left; }
-    .stage { order: -1; }
-    .cube { width: min(190px, 50vw); }
-    .bit { width: 38px; height: 38px; font-size: 1.1rem; }
-    .app { padding: 1.5rem; }
-    .phones { height: 400px; max-width: 420px; width: 100%; margin: 0 auto; }
-    .phone { width: 175px; }
-    .phone:nth-child(2) { margin-left: -87px; }
-    .wide { grid-template-columns: 1fr; }
-    nav a.hide-sm { display: none; }
+  /* finale */
+  .finale { text-align: center; }
+  .finale h2 { font-size: clamp(2.4rem, 7vw, 6rem); }
+  .finale p { color: var(--muted); max-width: 34rem; margin: 18px auto 28px; font-weight: 300; font-size: 1.08rem; }
+  .finale .links { justify-content: center; }
+  .foot { margin-top: 56px; font-size: .8rem; color: var(--muted); display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+  .foot a { text-decoration: none; } .foot a:hover { color: var(--fg); }
+
+  @media (max-width: 820px) {
+    .navlinks a:not(:last-child) { display: none; }
+    .card, .card.rev { grid-template-columns: 1fr; gap: 10px; padding: 20px; border-radius: 24px; }
+    .card.rev .info { order: 0; }
+    .card .feats { display: none; }
+    .card p.lede { font-size: .92rem; margin-bottom: 12px; }
+    .apphead { margin-bottom: 10px; } .apphead img { width: 50px; height: 50px; border-radius: 14px; }
+    .phones { height: min(36vh, 330px); }
+    .phone { width: min(30vw, 19vh); border-radius: 18px; padding: 4px; } .phone img { border-radius: 14px; }
+    .grid4 { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tile { padding: 16px; } .tile h4 { margin-top: 14px; font-size: 1rem; } .tile p { font-size: .8rem; }
+    .dots { display: none; }
+    .hero h1 { margin-top: 30vh; }
   }
-  @media (max-width: 420px) { .phone { width: 150px; } .phone:nth-child(2) { margin-left: -75px; } .phones { height: 350px; } }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* No WebGL / reduced motion: a plain stacked page. */
+  body.flat #stage { position: static; perspective: none; overflow: visible; pointer-events: auto; }
+  body.flat .stop { position: relative; left: auto; top: auto; transform: none !important; opacity: 1 !important; filter: none !important;
+                    margin: 0 auto; padding: 14vh 0; pointer-events: auto; }
+  body.flat #track, body.flat .dots, body.flat .hint, body.flat .progress { display: none; }
+  body.flat .hero h1 { margin-top: 10vh; }
 </style>
 </head>
 <body>
 
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+
 <header>
-  <div class="wrap block">
-    <a class="brand" href="#top"><img src="brand/booleanaxis-mark-2026.svg" alt="">boolean <b>axis</b></a>
-    <nav>
-      <a href="#apps">Apps</a>
-      <a class="hide-sm" href="#how">How we build</a>
-      <a href="mailto:support@booleanaxis.com">Contact</a>
-    </nav>
-  </div>
+  <a class="brand" href="#" data-go="0"><img src="brand/booleanaxis-mark-2026.svg" alt="">Boolean<span>Axis</span></a>
+  <nav class="navlinks">
+    <a href="#apps" data-go="2">Apps</a>
+    <a href="#principles" data-go="6">Principles</a>
+    <a href="mailto:support@booleanaxis.com">Contact</a>
+  </nav>
 </header>
 
-<main id="top">
-  <div class="wrap hero">
-    <div>
-      <span class="eyebrow">New apps · coming soon</span>
-      <h1>Small apps that make <span class="hl">everyday life</span> a little brighter.</h1>
-      <p>Boolean Axis builds friendly, focused apps that do one thing well. No ads, no accounts, no tracking. Just the 0s and 1s that matter.</p>
-      <div class="ctas">
-        <a class="btn" href="#apps">See what's coming ↓</a>
-        <a class="btn ghost" href="mailto:support@booleanaxis.com?subject=Early%20access">Get early access</a>
-      </div>
-    </div>
-    <div class="stage bits">
-      <img class="cube" id="cube" src="brand/booleanaxis-mark-2026.svg" width="360" height="360" alt="The Boolean Axis cube: a 0 on one face and a 1 on the other">
-      <span class="bit" style="background:var(--cyan);left:4%;top:8%;animation-delay:-1s">0</span>
-      <span class="bit" style="background:var(--pink);color:#fff;right:6%;top:18%;animation-delay:-2.5s">1</span>
-      <span class="bit" style="background:var(--sun);right:14%;bottom:2%;animation-delay:-3.6s">1</span>
-    </div>
-  </div>
+<main id="stage">
+  <!-- 0 -->
+  <section class="stop hero" data-label="Boolean Axis">
+    <h1>Boolean <span class="light grad">Axis</span></h1>
+    <p>Small apps, thoughtfully made. Every one of them does a single job, and does it beautifully.</p>
+  </section>
 
-  <section id="apps">
-    <div class="wrap">
-      <div class="sh">
-        <div>
-          <h2>Coming soon to Google Play</h2>
-          <p>Two apps are in their final round of testing. Here's a first look.</p>
-        </div>
-      </div>
-
-      <!-- Drive Ready -->
-      <article class="block app dr">
-        <div class="info">
-          <div class="apphead">
-            <img src="assets/apps/dr-icon.png" alt="Drive Ready icon" width="76" height="76">
-            <div><h3>Drive Ready</h3><span class="soon"><i></i>Coming soon</span></div>
-          </div>
-          <p>Learn to drive in Illinois, then prove it. Illustrated lessons, quizzes, a full practice written test and a virtual road test with an examiner riding along.</p>
-          <ul class="feats" style="--c:var(--road)">
-            <li>17 illustrated topics, from signs and lane lines to right of way</li>
-            <li>A practice written test like the real one</li>
-            <li>Drive a neighbourhood while the examiner gives directions and scores you</li>
-            <li>Works offline. No account, no ads</li>
-          </ul>
-          <div class="links">
-            <a class="chip" href="driveready/">App page</a>
-            <a class="chip" href="driveready/privacy.html">Privacy</a>
-            <a class="chip" href="driveready/support.html">Support</a>
-          </div>
-        </div>
-        <div class="phones" aria-label="Drive Ready screenshots">
-          <div class="phone"><img src="assets/apps/dr-2-lesson.jpg" alt="A lesson about stop signs" loading="lazy"></div>
-          <div class="phone"><img src="assets/apps/dr-1-home.jpg" alt="Drive Ready home screen" loading="lazy"></div>
-          <div class="phone"><img src="assets/apps/dr-5-practice-test.jpg" alt="Practice test question" loading="lazy"></div>
-        </div>
-        <div class="block wide">
-          <img src="assets/apps/dr-roadtest.jpg" alt="The virtual road test: driving a car through a neighbourhood" loading="lazy">
-          <div><strong>The virtual road test</strong><span>Steer, signal and stop at the line while the examiner calls the turns. Every mistake links back to the lesson that covers it.</span></div>
-        </div>
-      </article>
-
-      <!-- Float Weather -->
-      <article class="block app fw flip">
-        <div class="info">
-          <div class="apphead">
-            <img src="assets/apps/fw-icon.png" alt="Float Weather icon" width="76" height="76">
-            <div><h3>Float Weather</h3><span class="soon"><i></i>Coming soon</span></div>
-          </div>
-          <p>The weather outside, floating over your phone. When it rains, rain runs down your screen. When it snows, snow falls and piles up along the bottom. Your taps go straight through.</p>
-          <ul class="feats" style="--c:var(--sky)">
-            <li>Rain, snow, hail, fog, lightning, sunshine, and the real moon phase with stars</li>
-            <li>On your home screen, over apps and on the lock screen. You choose where</li>
-            <li>The first drops arrive before the rain does</li>
-            <li>Free. No ads, no account, no tracking</li>
-          </ul>
-          <div class="links">
-            <a class="chip" href="floatweather/">App page</a>
-            <a class="chip" href="floatweather/privacy.html">Privacy</a>
-            <a class="chip" href="floatweather/support.html">Support</a>
-          </div>
-        </div>
-        <div class="phones" aria-label="Float Weather screenshots">
-          <div class="phone"><img src="assets/apps/fw-3-storm.jpg" alt="Thunderstorm with lightning over the home screen" loading="lazy"></div>
-          <div class="phone"><img src="assets/apps/fw-1-home.jpg" alt="Clouds and sun floating over the home screen" loading="lazy"></div>
-          <div class="phone"><img src="assets/apps/fw-2-lock.jpg" alt="Snow falling on the lock screen" loading="lazy"></div>
-        </div>
-      </article>
+  <!-- 1 -->
+  <section class="stop" data-label="What we believe">
+    <div class="kicker" style="text-align:center">What we believe</div>
+    <h2 class="big" style="margin-top:16px">Software should feel <span class="grad">light</span>.<br><em>Not loud.</em></h2>
+    <div class="pills">
+      <span class="pill"><b>0</b>ads</span><span class="pill"><b>0</b>accounts</span><span class="pill"><b>0</b>tracking</span><span class="pill"><b>1</b>job, done well</span>
     </div>
   </section>
 
-  <section id="how">
-    <div class="wrap">
-      <div class="sh"><div><h2>How we build</h2><p>Every Boolean Axis app follows the same few rules.</p></div></div>
-      <div class="values">
-        <div class="block value"><div class="ic" style="--c:var(--cyan)">🔒</div><h4>Private by default</h4><p>No accounts and no analytics. Your data stays on your phone.</p></div>
-        <div class="block value"><div class="ic" style="--c:var(--pink)">🚫</div><h4>No ads, ever</h4><p>Nothing pops up and nothing is sold. The app is the whole product.</p></div>
-        <div class="block value"><div class="ic" style="--c:var(--sun)">🎯</div><h4>One job, done well</h4><p>Small, focused apps that are quick to learn and pleasant to use.</p></div>
-        <div class="block value"><div class="ic" style="--c:var(--violet)">📶</div><h4>Works offline</h4><p>Wherever it can, the app keeps working without a connection.</p></div>
-      </div>
+  <!-- 2 -->
+  <section class="stop lineup" id="apps" data-label="Coming soon">
+    <div class="kicker">Coming soon to Google Play</div>
+    <h2>Three apps, <span class="grad">almost ready</span>.</h2>
+    <div class="icons">
+      <a href="#" data-go="3"><img src="assets/apps/dr-icon.png" alt="" width="132" height="132">Drive Ready</a>
+      <a href="#" data-go="4"><img src="assets/apps/fw-icon.png" alt="" width="132" height="132">Float Weather</a>
+      <a href="#" data-go="5"><img src="deckofcards/icon.png" alt="" width="132" height="132">Deck of Cards</a>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="block testers">
-        <div>
-          <h2>Want to try them first?</h2>
-          <p>We're inviting a small group of testers before launch on Google Play. Send us a note and we'll add you to the list.</p>
-        </div>
-        <a class="btn" href="mailto:support@booleanaxis.com?subject=I%27d%20like%20to%20test">Become a tester →</a>
+  <!-- 3 -->
+  <section class="stop" data-label="Drive Ready">
+    <article class="card">
+      <div class="info">
+        <div class="apphead"><img src="assets/apps/dr-icon.png" alt="" width="64" height="64">
+          <div><h3>Drive Ready</h3><div class="soon"><i></i>Coming soon</div></div></div>
+        <p class="lede">Learn to drive in Illinois, then prove it. Illustrated lessons, a practice written test, and a virtual road test with an examiner riding along.</p>
+        <ul class="feats" style="--c:#ff9a62">
+          <li>17 illustrated topics, from signs to right of way</li>
+          <li>Drive a neighbourhood while the examiner scores you</li>
+          <li>Works offline. No account, no ads</li>
+        </ul>
+        <div class="links"><a class="btn" href="driveready/">Learn more</a><a class="btn" href="driveready/privacy.html">Privacy</a></div>
       </div>
+      <div class="phones">
+        <div class="phone"><img src="assets/apps/dr-2-lesson.jpg" alt="A lesson about stop signs" loading="lazy"></div>
+        <div class="phone"><img src="assets/apps/dr-1-home.jpg" alt="Drive Ready home screen"></div>
+        <div class="phone"><img src="assets/apps/dr-5-practice-test.jpg" alt="A practice test question" loading="lazy"></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4 -->
+  <section class="stop" data-label="Float Weather">
+    <article class="card rev">
+      <div class="info">
+        <div class="apphead"><img src="assets/apps/fw-icon.png" alt="" width="64" height="64">
+          <div><h3>Float Weather</h3><div class="soon"><i></i>Coming soon</div></div></div>
+        <p class="lede">The weather outside, floating over your phone. Rain runs down your screen, snow piles up along the bottom, and your taps go straight through.</p>
+        <ul class="feats" style="--c:#6fb6ff">
+          <li>Rain, snow, fog, lightning, sun, and the real moon phase</li>
+          <li>Home screen, over apps and on the lock screen</li>
+          <li>Free. No ads, no account, no tracking</li>
+        </ul>
+        <div class="links"><a class="btn" href="floatweather/">Learn more</a><a class="btn" href="floatweather/privacy.html">Privacy</a></div>
+      </div>
+      <div class="phones">
+        <div class="phone"><img src="assets/apps/fw-3-storm.jpg" alt="A thunderstorm over the home screen" loading="lazy"></div>
+        <div class="phone"><img src="assets/apps/fw-1-home.jpg" alt="Clouds and sun over the home screen"></div>
+        <div class="phone"><img src="assets/apps/fw-2-lock.jpg" alt="Snow on the lock screen" loading="lazy"></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 5 -->
+  <section class="stop" data-label="Deck of Cards">
+    <article class="card">
+      <div class="info">
+        <div class="apphead"><img src="deckofcards/icon.png" alt="" width="64" height="64">
+          <div><h3>Deck of Cards</h3><div class="soon"><i></i>Coming soon</div></div></div>
+        <p class="lede">A real deck on a shared table, with no rules built in. Send friends a link, deal, and play whatever you agree on: Rummy, Hearts, or your family's own game.</p>
+        <ul class="feats" style="--c:#3ee08f">
+          <li>A round table with seats, turns and a score pad</li>
+          <li>Chat, reactions and voice at the table</li>
+          <li>A fair deck nobody can peek at</li>
+        </ul>
+        <div class="links"><a class="btn" href="deckofcards/">Learn more</a><a class="btn" href="deckofcards/privacy.html">Privacy</a></div>
+      </div>
+      <div class="phones">
+        <div class="phone"><img src="deckofcards/2-score.jpg" alt="The score pad" loading="lazy"></div>
+        <div class="phone"><img src="deckofcards/1-table.jpg" alt="Four players at the card table"></div>
+        <div class="phone"><img src="deckofcards/3-rules.jpg" alt="Quick rules for classic games" loading="lazy"></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 6 -->
+  <section class="stop principles" id="principles" data-label="Principles">
+    <h2>How we <span class="grad">build</span></h2>
+    <div class="grid4">
+      <div class="tile" style="--c:#22d8f0"><div class="n">01</div><div class="orb"></div><h4>Private by default</h4><p>No accounts and no analytics. Your data stays on your phone.</p></div>
+      <div class="tile" style="--c:#ff2a7a"><div class="n">02</div><div class="orb"></div><h4>No ads, ever</h4><p>Nothing pops up and nothing is sold. The app is the product.</p></div>
+      <div class="tile" style="--c:#b026ff"><div class="n">03</div><div class="orb"></div><h4>One job, done well</h4><p>Focused apps that are quick to learn and calm to use.</p></div>
+      <div class="tile" style="--c:#ffc94d"><div class="n">04</div><div class="orb"></div><h4>Works offline</h4><p>Wherever it can, the app keeps working without a connection.</p></div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="stop finale" data-label="Get early access">
+    <div class="kicker">Before launch</div>
+    <h2 style="margin-top:14px">Be one of the <span class="grad">first</span>.</h2>
+    <p>We're inviting a small group of testers before these apps reach Google Play. Send us a note and we'll add you to the list.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:support@booleanaxis.com?subject=I%27d%20like%20to%20test">Become a tester</a>
+      <a class="btn" href="mailto:support@booleanaxis.com">support@booleanaxis.com</a>
+    </div>
+    <div class="foot">
+      <span>&copy; <span id="y">2026</span> Boolean Axis</span>
+      <a href="driveready/">Drive Ready</a><a href="floatweather/">Float Weather</a><a href="deckofcards/">Deck of Cards</a>
     </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <img src="brand/booleanaxis-logo-2026.svg" alt="Boolean Axis" width="210">
-  <div>&copy; <span id="y">2026</span> Boolean Axis ·
-    <a href="driveready/">Drive Ready</a> · <a href="floatweather/">Float Weather</a> ·
-    <a href="mailto:support@booleanaxis.com">support@booleanaxis.com</a></div>
-</footer>
+<div id="track"></div>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
+<div class="hint" id="hint">Scroll to travel<i></i></div>
+<div class="progress" id="progress"></div>
 
-<script>
+<script type="module">
 document.getElementById('y').textContent = new Date().getFullYear();
-// The cube turns gently toward the pointer.
-(function () {
-  const cube = document.getElementById('cube');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    cube.style.transform = 'rotateY(' + (x * 24).toFixed(1) + 'deg) rotateX(' + (-y * 18).toFixed(1) + 'deg)';
+
+const stops = [...document.querySelectorAll('.stop')];
+const N = stops.length;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PER_STOP = 1.15;                       // viewport heights of scrolling per stop
+
+// --- WebGL check; without it (or with reduced motion) the page is a plain stacked layout ---
+const gl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
+if (reduce || !gl) {
+  document.body.classList.add('flat');
+  document.getElementById('space').style.position = 'fixed';
+} else {
+  document.getElementById('track').style.height = ((N - 1) * PER_STOP * 100 + 100) + 'vh';
+}
+
+// ---------- scroll → travel position ----------
+let target = 0, t = 0;                       // t: 0 .. N-1, in stops
+const maxScroll = () => document.documentElement.scrollHeight - innerHeight;
+function readScroll() { const m = maxScroll(); target = m > 0 ? (scrollY / m) * (N - 1) : 0; }
+addEventListener('scroll', readScroll, { passive: true });
+addEventListener('resize', readScroll);
+function goTo(i) { const m = maxScroll(); scrollTo({ top: (i / (N - 1)) * m, behavior: 'smooth' }); }
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => {
+  if (document.body.classList.contains('flat')) return;
+  e.preventDefault(); goTo(+a.dataset.go);
+}));
+
+// dots
+const dotsEl = document.getElementById('dots');
+const dots = stops.map((s, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', s.dataset.label);
+  b.innerHTML = '<span>' + s.dataset.label + '</span>';
+  b.onclick = () => goTo(i);
+  dotsEl.appendChild(b); return b;
+});
+
+// Each stop dwells in focus: the middle half of the scroll between two stops does the travelling.
+const smooth = x => x * x * x * (x * (x * 6 - 15) + 10);
+function dwell(v) {
+  const i = Math.floor(v), f = v - i;
+  const a = .22, b = .78;
+  return i + (f < a ? 0 : f > b ? 1 : smooth((f - a) / (b - a)));
+}
+
+// ---------- the HTML stops, placed in depth ----------
+const sides = stops.map((_, i) => (i % 2 ? 1 : -1));
+let lastActive = -1;
+function layoutStops(pos) {
+  const small = innerWidth < 820;
+  stops.forEach((s, i) => {
+    const d = pos - i;                       // <0: still ahead (far), 0: here, >0: passed
+    let z, x = 0, y = 0, rot = 0, op, blur, sc = 1;
+    if (d <= 0) {                            // coming from the depths, straight down the centre
+      z = d * 1500; op = Math.max(0, 1 + d * 1.15); blur = Math.min(14, -d * 16);
+      y = d * -30;
+    } else {                                 // passed: drifts back and aside, out of focus
+      z = -d * 650; x = sides[i] * d * (small ? 38 : 30); y = -d * 6; rot = sides[i] * d * 22; sc = 1 - d * .08;
+      op = Math.max(0, 1 - d * 1.6); blur = Math.min(18, d * 20);
+    }
+    if (op <= .005) { s.style.visibility = 'hidden'; return; }
+    s.style.visibility = 'visible';
+    s.style.opacity = op.toFixed(3);
+    s.style.filter = blur > .3 ? `blur(${blur.toFixed(1)}px)` : 'none';
+    s.style.transform = `translate(-50%,-50%) translate3d(${x.toFixed(2)}vw, ${y.toFixed(2)}vh, ${z.toFixed(1)}px) rotateY(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+    s.classList.toggle('live', Math.abs(d) < .35);
   });
-})();
+  const active = Math.round(pos);
+  if (active !== lastActive) { dots.forEach((b, i) => b.classList.toggle('on', i === active)); lastActive = active; }
+  document.getElementById('hint').style.opacity = pos > .15 ? 0 : 1;
+  document.getElementById('progress').style.transform = `scaleX(${(pos / (N - 1)).toFixed(4)})`;
+}
+
+if (document.body.classList.contains('flat')) {
+  // nothing else to do: no 3D, no scroll mapping
+} else {
+  readScroll(); t = target;
+  const world = await import('./assets/space.js').then(m => m.createSpace(document.getElementById('space'), N)).catch(err => { console.error(err); return null; });
+  let px = 0, py = 0, mx = 0, my = 0;
+  addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; } });
+  let last = performance.now();
+  const loop = (now) => {
+    const dt = Math.min(.1, (now - last) / 1000); last = now;
+    t += (target - t) * (1 - Math.exp(-dt * 5.5));   // same glide at any frame rate
+    if (Math.abs(target - t) < 1e-4) t = target;
+    mx += (px - mx) * (1 - Math.exp(-dt * 3)); my += (py - my) * (1 - Math.exp(-dt * 3));
+    const pos = dwell(t);
+    layoutStops(pos);
+    document.getElementById('stage').style.perspectiveOrigin = `${50 + mx * 6}% ${50 + my * 6}%`;
+    if (world) world.render(t, pos, mx, my);
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
 </script>
 </body>
 </html>
