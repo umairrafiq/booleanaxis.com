@@ -384,7 +384,10 @@ if (document.body.classList.contains('flat')) {
   // nothing else to do: no 3D, no scroll mapping
 } else {
   readScroll(); t = target;
-  const world = await import('./assets/space.js').then(m => m.createSpace(document.getElementById('space'), N)).catch(err => { console.error(err); return null; });
+  // The content moves at once; the 3D space joins when three.js has downloaded.
+  let world = null;
+  import('./assets/space.js').then(m => { world = m.createSpace(document.getElementById('space'), N); })
+    .catch(err => console.error('3D space unavailable:', err));
   let px = 0, py = 0, mx = 0, my = 0;
   addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; } });
   let last = performance.now();
