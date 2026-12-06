@@ -87,8 +87,12 @@ html, body { overflow: hidden; }
 .rollbtn { position: absolute; left: 50%; bottom: calc(var(--sab) + 14px); transform: translateX(-50%); z-index: 4;
   font-size: 20px; padding: 12px 28px; border-radius: 99px; box-shadow: 0 6px 20px rgba(0,0,0,.45); animation: nudge2 1.2s ease-in-out infinite; }
 @keyframes nudge2 { 50% { transform: translateX(-50%) scale(1.06); } }
-.setupbtn { position: absolute; left: 50%; bottom: calc(var(--sab) + 14px); transform: translateX(-50%); z-index: 4; font-weight: 700;
-  padding: 11px 20px; border-radius: 99px; background: rgba(20,14,40,.85); box-shadow: 0 6px 20px rgba(0,0,0,.45); white-space: nowrap; }
+.boardbar { position: absolute; left: 50%; bottom: calc(var(--sab) + 14px); transform: translateX(-50%); z-index: 4;
+  display: flex; gap: 8px; align-items: center; max-width: calc(100% - 16px); }
+.setupbtn, .startbtn { font-weight: 700; padding: 11px 18px; border-radius: 99px; box-shadow: 0 6px 20px rgba(0,0,0,.45); white-space: nowrap; }
+.setupbtn { background: rgba(20,14,40,.85); }
+.startbtn { font-size: 17px; }
+.startbtn:disabled { opacity: 1; background: rgba(20,14,40,.85); color: var(--muted); font-weight: 600; font-size: 14px; }
 .hint3d2 { margin: 8px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
 }
 

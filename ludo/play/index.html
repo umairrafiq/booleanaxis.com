@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=2db9e1adfe">
+<link rel="stylesheet" href="style.css?v=7b237f0393">
 </head>
 <body>
 
@@ -75,7 +75,10 @@
       <div id="appBar" class="appbar" hidden><span>📱 Get the app</span><a id="appOpen" class="primary sm btnlike" href="#">Open in app</a><a class="sm btnlike" href="Ludo.apk" download="Ludo.apk">Download</a><button id="appX" class="icon sm" aria-label="Not now">✕</button></div>
       <div id="heldBar" class="heldbar" hidden role="status"></div>
       <button id="rollBtn" class="primary rollbtn" hidden>🎲 Roll</button>
-      <button id="setupBtn" class="setupbtn" hidden>🎨 Choose colours &amp; start</button>
+      <div id="boardBar" class="boardbar" hidden>
+        <button id="setupBtn" class="setupbtn">🎨 Colours &amp; rules</button>
+        <button id="startBtn" class="primary startbtn"></button>
+      </div>
     </div>
     <div id="scrim" class="scrim" hidden></div>
     <aside id="side" class="side" aria-label="Game panel">
@@ -133,6 +136,6 @@
     <button id="lbShare2">🔗 Share the leaderboard</button>
   </div>
 </div>
-<script type="module" src="app.js?v=13481a0fc4"></script>
+<script type="module" src="app.js?v=523ea3ac52"></script>
 </body>
 </html>
