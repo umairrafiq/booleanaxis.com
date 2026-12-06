@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.booleanaxis.ludo",
+      "sha256_cert_fingerprints": [
+        "EC:18:31:46:56:D0:C9:BE:C0:2E:B0:B9:D9:48:49:7F:E4:45:44:31:89:C4:1D:B0:73:BF:ED:BF:CC:29:23:C1"
+      ]
+    }
+  }
+]
