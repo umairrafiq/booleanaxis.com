@@ -143,8 +143,10 @@
   .foot { margin-top: 56px; font-size: .8rem; color: var(--muted); display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
   .foot a { text-decoration: none; } .foot a:hover { color: var(--fg); }
 
+  @media (max-width: 520px) { .navlinks a:last-child { display: none; } }
   @media (max-width: 820px) {
-    .navlinks a:not(:last-child) { display: none; }
+    .navlinks a:not(:last-child):not(.dl) { display: none; }
+    .navlinks a { padding: 7px 10px; }
     .card, .card.rev { grid-template-columns: 1fr; gap: 10px; padding: 20px; border-radius: 24px; }
     .card.rev .info { order: 0; }
     .card .feats { display: none; }
@@ -176,6 +178,7 @@
   <nav class="navlinks">
     <a href="#apps" data-go="2">Apps</a>
     <a href="#principles" data-go="7">Principles</a>
+    <a class="dl" href="apps/">Download</a>
     <a href="mailto:support@booleanaxis.com">Contact</a>
   </nav>
 </header>
@@ -314,11 +317,12 @@
     <p>We're inviting a small group of testers before these apps reach Google Play. Send us a note and we'll add you to the list.</p>
     <div class="links">
       <a class="btn primary" href="mailto:support@booleanaxis.com?subject=I%27d%20like%20to%20test">Become a tester</a>
+      <a class="btn" href="apps/">Download for Android</a>
       <a class="btn" href="mailto:support@booleanaxis.com">support@booleanaxis.com</a>
     </div>
     <div class="foot">
       <span>&copy; <span id="y">2026</span> Boolean Axis</span>
-      <a href="driveready/">Drive Ready</a><a href="floatweather/">Float Weather</a><a href="deckofcards/">Deck of Cards</a><a href="ludo/">Ludo</a>
+      <a href="driveready/">Drive Ready</a><a href="floatweather/">Float Weather</a><a href="deckofcards/">Deck of Cards</a><a href="ludo/">Ludo</a><a href="apps/">Android downloads</a>
     </div>
   </section>
 </main>

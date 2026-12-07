@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android apps — Boolean Axis</title>
+<meta name="description" content="Download the latest Android builds of Boolean Axis apps: games, social, education, productivity, personalization and driving.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><img src="../favicon.svg" alt=""><a href="/">Boolean Axis</a></header>
+
+  <h1>Android apps</h1>
+  <p class="lede">The latest builds of our apps, ready to install on an Android phone or tablet.
+  Free, and grouped by what they are for.</p>
+
+  <nav class="cats" id="cats" aria-label="Categories"></nav>
+
+  <div class="howto">
+    <h2>How to install an APK</h2>
+    <ol>
+      <li>Tap <strong>Download APK</strong> on your Android phone.</li>
+      <li>Open the downloaded file. If Android asks, allow your browser to
+        <strong>install unknown apps</strong> (Settings → Apps → your browser → Install unknown apps).</li>
+      <li>Tap <strong>Install</strong>. Newer builds install over older ones and keep your data.</li>
+    </ol>
+    <p>Each card lists the file's SHA-256 so you can check the download. Some of these apps are on their way to
+    Google Play; once they are there, updates will come through the Play Store.</p>
+  </div>
+
+  <div id="list"><noscript><p>This list needs JavaScript. The files are also on
+    <a href="https://github.com/umairrafiq/booleanaxis.com/releases">GitHub Releases</a>.</p></noscript></div>
+
+  <footer>&copy; 2026 Boolean Axis · <a href="/">Home</a> ·
+    <a href="https://github.com/umairrafiq/booleanaxis.com/releases">All releases</a> ·
+    <a href="mailto:support@booleanaxis.com">support@booleanaxis.com</a></footer>
+</div>
+<script>
+// Data lives in apps.json: one entry per category, one per app. tools/publish-android.sh updates it.
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mb = b => (b / 1048576).toFixed(1) + ' MB';
+
+function card(a) {
+  const badges = (a.badges || []).map(b => `<span class="badge">${esc(b)}</span>`).join('');
+  const links = [`<a class="btn dl" href="${esc(a.url)}" download>Download APK</a>`];
+  if (a.page) links.push(`<a class="btn" href="${esc(a.page)}">About</a>`);
+  if (a.web) links.push(`<a class="btn" href="${esc(a.web)}">Open on the web</a>`);
+  return `<article class="app" id="${esc(a.id)}">
+    <div class="top"><img src="${esc(a.icon)}" alt="" width="64" height="64" loading="lazy">
+      <div><h3>${esc(a.name)}${badges}</h3>
+      <div class="ver">Version ${esc(a.version)} · ${mb(a.bytes)} · Android ${esc(a.minAndroid)}+</div></div></div>
+    <p>${esc(a.description)}</p>
+    ${a.note ? `<p class="note">${esc(a.note)}</p>` : ''}
+    <div class="acts">${links.join('')}</div>
+    <div class="sha"><b>SHA-256</b> ${esc(a.sha256)}</div>
+  </article>`;
+}
+
+fetch('apps.json', {cache: 'no-cache'}).then(r => r.json()).then(({categories, apps}) => {
+  const used = categories.filter(c => apps.some(a => a.category === c.id));
+  document.getElementById('cats').innerHTML =
+    used.map(c => `<a href="#cat-${esc(c.id)}">${esc(c.name)}</a>`).join('');
+  document.getElementById('list').innerHTML = used.map(c => `
+    <section class="cat" id="cat-${esc(c.id)}">
+      <h2>${esc(c.name)}</h2>${c.blurb ? `<p>${esc(c.blurb)}</p>` : ''}
+      <div class="grid">${apps.filter(a => a.category === c.id).map(card).join('')}</div>
+    </section>`).join('');
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}).catch(() => {
+  document.getElementById('list').innerHTML = '<p>Could not load the list. The files are on ' +
+    '<a href="https://github.com/umairrafiq/booleanaxis.com/releases">GitHub Releases</a>.</p>';
+});
+</script>
+</body>
+</html>

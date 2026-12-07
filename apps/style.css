@@ -1,0 +1,53 @@
+/* Android downloads page. Same palette and type as the app pages (floatweather/style.css). */
+:root { --bg: #050a17; --fg: #e9ecf3; --muted: #8a93a8; --line: #1b2236; --card: #0a1122; --cyan: #00e5ff; --violet: #b026ff; --pink: #ff2a7a; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 40px 16px 64px; }
+header.site { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+header.site img { width: 36px; height: 36px; }
+header.site a { color: var(--fg); text-decoration: none; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .9rem; }
+h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.01em; }
+.lede { font-size: 1.1rem; color: var(--muted); margin: 0 0 20px; max-width: 46rem; }
+a { color: var(--cyan); }
+
+nav.cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+nav.cats a { color: var(--muted); text-decoration: none; font-size: .88rem; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; }
+nav.cats a:hover { color: var(--fg); border-color: var(--violet); }
+
+section.cat { margin-top: 40px; scroll-margin-top: 16px; }
+section.cat h2 { font-size: 1.35rem; margin: 0; }
+section.cat > p { color: var(--muted); margin: 2px 0 14px; font-size: .95rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+
+.app { display: flex; flex-direction: column; gap: 12px; padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.app:hover { border-color: #2a3352; }
+.app .top { display: flex; gap: 14px; align-items: center; }
+.app .top img { width: 64px; height: 64px; border-radius: 22%; flex: none; background: #111a2e; }
+.app h3 { margin: 0; font-size: 1.1rem; line-height: 1.3; }
+.app .ver { color: var(--muted); font-size: .85rem; }
+.badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: .72rem; font-weight: 600; vertical-align: 2px; border: 1px solid var(--pink); color: var(--pink); }
+.app p { margin: 0; font-size: .95rem; }
+.app .note { color: var(--muted); font-size: .85rem; border-left: 3px solid var(--pink); padding-left: 10px; }
+.app .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.btn { display: inline-block; padding: 8px 16px; border-radius: 999px; text-decoration: none; font-size: .9rem; font-weight: 600; border: 1px solid var(--line); color: var(--fg); }
+.btn:hover { border-color: var(--violet); }
+.btn.dl { background: linear-gradient(90deg, var(--cyan), var(--violet)); color: #050a17; border: 0; }
+.btn.dl:hover { filter: brightness(1.1); }
+.sha { font: 400 .72rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); word-break: break-all; }
+.sha b { font-family: Inter, system-ui, sans-serif; font-weight: 600; }
+
+.howto { margin: 24px 0 8px; padding: 18px 20px; border: 1px solid var(--line); border-left: 3px solid var(--cyan); border-radius: 12px; background: var(--card); }
+.howto h2 { font-size: 1.1rem; margin: 0 0 6px; }
+.howto ol { margin: 6px 0; padding-left: 1.3em; }
+.howto p { margin: 6px 0 0; color: var(--muted); font-size: .92rem; }
+
+footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+footer a { color: var(--muted); }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.8rem; }
+  .grid { grid-template-columns: 1fr; }
+}

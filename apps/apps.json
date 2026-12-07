@@ -1,0 +1,195 @@
+{
+  "categories": [
+    {
+      "id": "games",
+      "name": "Games",
+      "blurb": "Play with friends, strangers or bots."
+    },
+    {
+      "id": "social",
+      "name": "Social",
+      "blurb": "Meet people."
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "blurb": "Learn something useful."
+    },
+    {
+      "id": "productivity",
+      "name": "Productivity",
+      "blurb": "Get the thing you meant to do done."
+    },
+    {
+      "id": "personalization",
+      "name": "Personalization",
+      "blurb": "Fun things for your screen."
+    },
+    {
+      "id": "driving",
+      "name": "Driving & Safety",
+      "blurb": "For the car."
+    }
+  ],
+  "apps": [
+    {
+      "id": "ludo",
+      "name": "Ludo",
+      "category": "games",
+      "version": "1.13.0",
+      "package": "dev.umair.ludo",
+      "file": "Ludo-1.13.0.apk",
+      "url": "https://github.com/umairrafiq/booleanaxis.com/releases/download/android-2026-12-06/Ludo-1.13.0.apk",
+      "bytes": 2150643,
+      "sha256": "fdd8c99b2c788287fa23c0ea33e657a9644d4dc3a4607cb6ee40a9a47cb71627",
+      "minAndroid": "8.0",
+      "icon": "icons/ludo.png",
+      "description": "Online Ludo for 2 to 8 colours on a 3D board. Play friends with a share link, strangers in the lobby, or bots.",
+      "released": "2026-12-06",
+      "page": "/ludo/",
+      "web": "/ludo/play/",
+      "note": "Free, no ads."
+    },
+    {
+      "id": "deckofcards",
+      "name": "Deck of Cards",
+      "category": "games",
+      "version": "1.3.1",
+      "package": "dev.umair.polydeck",
+      "file": "DeckOfCards-1.3.1.apk",
+      "url": "https://github.com/umairrafiq/booleanaxis.com/releases/download/android-2026-12-06/DeckOfCards-1.3.1.apk",
+      "bytes": 2274330,
+      "sha256": "d207cf7028941a1010b095771934c3f75324be0473b637edc6d48ccd10c99ae5",
+      "minAndroid": "8.0",
+      "icon": "icons/deckofcards.png",
+      "description": "A free card table for any game. Deal, throw, flip and pass cards with friends in a named room, with no built-in rules.",
+      "released": "2026-12-06",
+      "page": "/deckofcards/",
+      "web": "https://umairrafiq.me/cards/",
+      "note": "Installs as “Poly Deck”, its earlier name."
+    },
+    {
+      "id": "spark",
+      "name": "Spark",
+      "category": "social",
+      "version": "2.3.0",
+      "package": "com.spark.app",
+      "file": "Spark-2.3.0.apk",
+      "url": "https://github.com/umairrafiq/booleanaxis.com/releases/download/android-2026-12-06/Spark-2.3.0.apk",
+      "bytes": 6616651,
+      "sha256": "5026c2e0487f4d8ebdd4f49f10251f67808b88b02a2e15eb485882770f396973",
+      "minAndroid": "8.0",
+      "icon": "icons/spark.png",
+      "description": "A dating app with end-to-end encrypted chats, vouches from people you have met, and local events.",
+      "released": "2026-12-06",
+      "web": "https://umairrafiq.me/spark/",
+      "badges": [
+        "18+"
+      ],
+      "note": "For adults only."
+    },
+    {
+      "id": "driveready",
+      "name": "Drive Ready",
+      "category": "education",
+      "version": "1.2.0",
+      "package": "dev.skyline.driveready",
+      "file": "DriveReady-1.2.0.apk",
+      "url": "https://github.com/umairrafiq/booleanaxis.com/releases/download/android-2026-12-06/DriveReady-1.2.0.apk",
+      "bytes": 5881789,
+      "sha256": "a57bb722af304db12dd5b7269540faa7d315c537403b4c7f39964d030fc7e270",
+      "minAndroid": "7.0",
+      "icon": "icons/driveready.png",
+      "description": "Learn to drive in Illinois: 17 illustrated topics with quizzes, a practice written test, and a virtual road test with an examiner.",
+      "released": "2026-12-06",
+      "page": "/driveready/",
+      "note": "Works offline."
+    },
+    {
+      "id": "floatweather",
+      "name": "Float Weather",
+      "category": "personalization",
+      "version": "1.5.0",
+      "package": "dev.umair.floatweather",
+      "file": "FloatWeather-1.5.0.apk",
+      "url": "https://github.com/umairrafiq/booleanaxis.com/releases/download/android-2026-12-06/FloatWeather-1.5.0.apk",
+      "bytes": 4894024,
+      "sha256": "373125d97909490f736f70e2884f22c102cb4dae5921c2b2d0391889660cf729",
+      "minAndroid": "9",
+      "icon": "icons/floatweather.png",
+      "description": "The live weather floating over your screen: rain, snow, sun, fog and lightning, while touches go straight through.",
+      "released": "2026-12-06",
+      "page": "/floatweather/",
+      "note": "Google Play version coming."
+    },
+    {
+      "id": "floatgif",
+      "name": "Float GIF",
+      "category": "personalization",
+      "version": "1.3.1",
+      "package": "dev.umair.floatgif",
+      "file": "FloatGif-1.3.1.apk",
+      "url": "https://github.com/umairrafiq/booleanaxis.com/releases/download/android-2026-12-06/FloatGif-1.3.1.apk",
+      "bytes": 4650953,
+      "sha256": "c3151a52d0d5ce16c2665da2347184a8a2525cb14c12c75c2c2c5e31c43614ec",
+      "minAndroid": "9",
+      "icon": "icons/floatgif.svg",
+      "description": "Float a transparent animated GIF over every app. Drag it, let it roam the screen, or make it click-through.",
+      "released": "2026-12-06"
+    },
+    {
+      "id": "realtouchcrack",
+      "name": "Real Touch Crack",
+      "category": "personalization",
+      "version": "1.0.0",
+      "package": "dev.umair.realtouchcrack",
+      "file": "RealTouchCrack-1.0.0.apk",
+      "url": "https://github.com/umairrafiq/booleanaxis.com/releases/download/android-2026-12-06/RealTouchCrack-1.0.0.apk",
+      "bytes": 4555864,
+      "sha256": "788b988080a2535e234a9139c6b89f6ebebe4409a66c852bf8c8d8e472c82d13",
+      "minAndroid": "11",
+      "icon": "icons/realtouchcrack.svg",
+      "description": "A prank: cracked glass appears wherever the screen is touched, over every app, while your touches still work.",
+      "released": "2026-12-06",
+      "badges": [
+        "Prank"
+      ],
+      "note": "Needs the free Shizuku app running to read touches."
+    },
+    {
+      "id": "focuslock",
+      "name": "Focus Lock",
+      "category": "productivity",
+      "version": "1.0.0",
+      "package": "dev.umair.focuslock",
+      "file": "FocusLock-1.0.0.apk",
+      "url": "https://github.com/umairrafiq/booleanaxis.com/releases/download/android-2026-12-06/FocusLock-1.0.0.apk",
+      "bytes": 4666880,
+      "sha256": "1a3d8c7718292723b86046668a07e937f280ae7b10c80852358e5bbec8164baa",
+      "minAndroid": "11",
+      "icon": "icons/focuslock.svg",
+      "description": "Say what you picked up your phone for, then keep being asked whether it is done. Start it from the lock screen, a tile or a widget.",
+      "released": "2026-12-06",
+      "note": "Everything stays on the phone."
+    },
+    {
+      "id": "roadsense",
+      "name": "Road Sense",
+      "category": "driving",
+      "version": "1.2.0",
+      "package": "dev.umair.roadsense",
+      "file": "RoadSense-1.2.0.apk",
+      "url": "https://github.com/umairrafiq/booleanaxis.com/releases/download/android-2026-12-06/RoadSense-1.2.0.apk",
+      "bytes": 29725458,
+      "sha256": "0338ff7ce2113717abafb41e52d81df4c57832dd5451892f7aea18445133aef7",
+      "minAndroid": "9",
+      "icon": "icons/roadsense.svg",
+      "description": "A phone on the windscreen spots cars, people, bikes, traffic lights and stop signs on the device, and warns you out loud.",
+      "released": "2026-12-06",
+      "badges": [
+        "Beta"
+      ],
+      "note": "An aid, not a safety system. Keep your eyes on the road."
+    }
+  ]
+}
