@@ -29,10 +29,20 @@
   the game keeps each table on our server. This policy says exactly what is kept, who can see it, and for how long.
   There are no ads, no analytics and no tracking, and nothing is sold.</p>
 
-  <h2>No sign-up</h2>
-  <p>You never give us an email address, phone number or password. When you first open the game, your device makes
-  a random <strong>player id</strong> and a secret key. The server keeps the id and a one-way fingerprint of the key,
-  so that only your device can act as you. It is not linked to who you are.</p>
+  <h2>Playing as a guest</h2>
+  <p>You can play without giving us an email address, phone number or password. When you first open the game, your
+  device makes a random <strong>player id</strong> and a secret key. The server keeps the id and a one-way fingerprint
+  of the key, so that only your device can act as you. As a guest, it is not linked to who you are.</p>
+
+  <h2 id="signing-in">Signing in (optional)</h2>
+  <p>You can sign in with <strong>Google</strong> or with a <strong>sign-in link emailed</strong> to you, so that the same
+  player (name, points and games) follows you to another phone or browser. Sign-in is handled by
+  <strong>Google Firebase Authentication</strong>, which keeps your <strong>email address</strong>, an account id and, for
+  Google, your name and profile picture address
+  (<a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>). Our server keeps your
+  email address, the name Google gives (as your starting display name), the account id and a token that lets us delete
+  that Firebase account when you ask. Your email address is never shown to other players. We don't use it to send you
+  anything except the sign-in link you ask for.</p>
 
   <h2>What is kept, and who sees it</h2>
   <ul>
@@ -61,15 +71,17 @@
 
   <h2 id="deleting-your-data">Deleting your data</h2>
   <p>In the lobby, tap <em>Delete my data</em>. That removes, straight away, your name and scores from the leaderboard,
-  your chat messages and seats at every table, your availability and push subscriptions, and your player id; your
-  device then starts fresh. You can also email <a href="mailto:support@booleanaxis.com?subject=Ludo%20data">support@booleanaxis.com</a>
+  your chat messages and seats at every table, your availability and push subscriptions, and your player id. If you
+  signed in, it also deletes your sign-in account (your email address and account id, at Firebase and on our server).
+  Your device then starts fresh. You can also email <a href="mailto:support@booleanaxis.com?subject=Ludo%20data">support@booleanaxis.com</a>
   and we will do it within 30 days. Uninstalling the app removes what it keeps on your device.</p>
 
   <h2>Where it is kept</h2>
   <p>The game server is run by Boolean Axis. Connections reach it through <strong>Cloudflare</strong>, which protects and
   speeds up the site and, like any web service, sees your device's IP address
   (<a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a>). Browser notifications travel
-  through your browser maker's push service (for example Google's for Chrome). We don't share your information with anyone else.</p>
+  through your browser maker's push service (for example Google's for Chrome). If you sign in, Google Firebase
+  Authentication handles it, as described under <a href="#signing-in">Signing in</a>. We don't share your information with anyone else.</p>
 
   <h2>Permissions (Android app)</h2>
   <ul>
