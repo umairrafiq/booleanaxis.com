@@ -7,7 +7,8 @@
       "namespace": "android_app",
       "package_name": "com.booleanaxis.ludo",
       "sha256_cert_fingerprints": [
-        "EC:18:31:46:56:D0:C9:BE:C0:2E:B0:B9:D9:48:49:7F:E4:45:44:31:89:C4:1D:B0:73:BF:ED:BF:CC:29:23:C1"
+        "EC:18:31:46:56:D0:C9:BE:C0:2E:B0:B9:D9:48:49:7F:E4:45:44:31:89:C4:1D:B0:73:BF:ED:BF:CC:29:23:C1",
+        "53:A8:12:0E:3F:32:7F:58:1D:AD:77:D2:52:40:2B:2F:7F:FB:BF:0A:4C:E1:3C:E1:D3:20:20:96:E5:97:6E:E6"
       ]
     }
   }
