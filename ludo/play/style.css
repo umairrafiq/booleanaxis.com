@@ -359,3 +359,4 @@ label.chk.rules a { color: inherit; text-decoration: underline; }
 .specialpop p.how { background: #efe8ff; border-radius: 10px; padding: 8px 10px; font-weight: 600; }
 .specialpop button { margin-top: 8px; min-width: 120px; }
 @keyframes sppop { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 45; }   /* under dialogs and the special pop-up */
