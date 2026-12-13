@@ -365,7 +365,7 @@ label.chk.rules a { color: inherit; text-decoration: underline; }
 .mbox.wiz h4 { margin: 2px 0 0; font-size: 18px; }
 .wizbody { display: flex; flex-direction: column; gap: 8px; min-height: 300px; }
 .wcards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.wcard { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px; border-radius: 14px; text-align: center; }
+.wcard { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 8px; border-radius: 14px; text-align: center; }
 .wcard small { color: var(--muted); line-height: 1.3; }
 .wcard.on { outline: 3px solid var(--gold); background: rgba(255,207,74,.16); }
 .wi { font-size: 22px; width: 30px; text-align: center; flex: none; }
