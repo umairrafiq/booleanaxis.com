@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2a1f4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ludo">
+<meta name="description" content="Ludo online for 2 to 8 colours. Share a room link and play together; one person can play several colours.">
+<title>Ludo — up to 8 colours</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="lobby" class="screen" hidden>
+  <!-- step 1: who are you (skipped next time: the device remembers you) -->
+  <div id="stepSign" class="start" hidden>
+    <header class="brand"><img class="logo" src="icon.svg" alt="" width="84" height="84"><h1>Ludo</h1>
+      <p class="tag">2 to 8 colours · online or on one device</p></header>
+    <div id="signBox" class="signbox" hidden>
+      <button id="gBtn" class="big gbtn" type="button"><span class="g">G</span> Continue with Google</button>
+      <form id="mailForm" class="mailform">
+        <input id="mailIn" type="email" autocomplete="email" placeholder="Email address" required aria-label="Email address">
+        <button class="big alt">✉️ Email me a sign-in link</button>
+      </form>
+      <p id="mailSent" class="hint" hidden></p>
+      <div class="or"><span>or</span></div>
+    </div>
+    <form id="guestForm" class="guestform">
+      <label for="name" id="nameLbl">Play as a guest</label>
+      <div class="inrow"><input id="name" maxlength="18" autocomplete="nickname" placeholder="Your name" required>
+        <button class="primary big">Next ›</button></div>
+      <label class="chk rules"><input type="checkbox" id="agree"><span>I agree to the <a href="https://booleanaxis.com/ludo/terms.html#community-rules" target="_blank" rel="noopener">Terms and community rules</a>: be kind, no bullying, hate, sexual content or sharing personal details.</span></label>
+    </form>
+    <p id="status1" class="status" role="status"></p>
+  </div>
+
+  <!-- step 2: how do you want to play -->
+  <div id="stepPlay" class="start" hidden>
+    <header class="who"><img src="icon.svg" alt="" width="40" height="40">
+      <div><b id="whoName">Hi</b><small id="whoHow"></small></div>
+      <button id="changeMe" class="sm ghost" type="button">Change</button></header>
+    <form id="joinForm" class="card">
+      <b>🚪 Create or join a room</b>
+      <div class="inrow"><input id="roomName" maxlength="40" placeholder="Room name, e.g. family" autocapitalize="none" autocomplete="off" aria-label="Room name">
+        <button class="primary">Go</button></div>
+      <div class="opts"><label class="chk"><input type="checkbox" id="isPublic"> Public</label>
+        <label class="chk"><input type="checkbox" id="justWatch"> Just watch</label></div>
+    </form>
+    <button id="sameDevice" class="big alt" type="button">📱 Play together on this device</button>
+    <div class="card botrow" role="group" aria-label="Play against bots"><b>🤖 Against bots</b>
+      <button data-bots="3" type="button" aria-label="3 bots">3</button><button data-bots="5" type="button" aria-label="5 bots">5</button><button data-bots="7" type="button" aria-label="7 bots">7</button></div>
+    <section id="availBox" class="card availbox" aria-label="Play with anyone online">
+      <b>🌐 Play with anyone online</b>
+      <div class="inrow"><button id="quick" class="primary" type="button">Match now</button>
+        <button id="availBtn" type="button">Enlist</button>
+        <select id="availFor" aria-label="For how long"><option value="30">30 min</option><option value="60">1 h</option><option value="120" selected>2 h</option><option value="240">4 h</option><option value="480">8 h</option></select></div>
+      <small id="availSub">Enlist and we'll tell you when someone wants to play.</small>
+      <div id="availInv"></div>
+      <div id="availList" class="availlist"></div>
+      <button id="availGo" class="alt" type="button" hidden>▶ Start a game with everyone available</button>
+      <label class="chk" id="availAutoL" hidden><input type="checkbox" id="availAuto"> Enlist me whenever I open Ludo</label>
+    </section>
+    <div class="morerow">
+      <button id="mineBtn" class="sm" type="button" hidden>▶ Your games</button>
+      <button id="tablesBtn" class="sm" type="button">Public tables</button>
+      <button id="lbAll" class="sm" type="button">🏆 Leaders</button>
+    </div>
+    <a id="apk" class="apk" href="Ludo.apk" download="Ludo.apk" hidden>📱 Get the Android app <span data-apkv></span></a>
+    <p id="status" class="status" role="status"></p>
+    <button id="howBtn" class="big ghostbig" type="button">❓ How to play</button>
+    <p class="legal"><a href="https://booleanaxis.com/ludo/privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="https://booleanaxis.com/ludo/terms.html" target="_blank" rel="noopener">Terms</a> · <a href="#" id="forgetMe">Delete my data</a></p>
+  </div>
+
+  <!-- the browser half of signing in for the app -->
+  <div id="stepApp" class="start" hidden>
+    <header class="brand"><img class="logo" src="icon.svg" alt="" width="84" height="84"><h1>Ludo</h1></header>
+    <p id="appMsg" class="tag">Sign in for the Ludo app</p>
+    <button id="appG" class="big gbtn" type="button"><span class="g">G</span> Continue with Google</button>
+    <a id="appBack" class="big primary btnlink" hidden>Back to the Ludo app</a>
+  </div>
+</section>
+
+<div id="listModal" class="modal" hidden role="dialog" aria-labelledby="listH">
+  <div class="mbox"><div class="mhead"><h3 id="listH">Public tables</h3><button id="listClose" class="icon" aria-label="Close">✕</button></div>
+    <div id="mine" class="rooms" hidden></div>
+    <div id="rooms" class="rooms" hidden></div>
+  </div>
+</div>
+
+<section id="room" class="screen" hidden>
+  <header class="bar">
+    <button id="btnLeave" class="icon" title="Leave" aria-label="Leave">‹</button>
+    <div class="title"><b id="roomTitle"></b><small id="roomSub"></small></div>
+    <button id="btnMute" class="icon" title="Sound" aria-label="Sound">🔊</button>
+    <button id="btnShare" class="icon" title="Invite" aria-label="Invite">🔗</button>
+    <button id="btnPanel" class="icon" title="Colours, players, chat" aria-label="Open the side panel" aria-expanded="false">☰<i hidden></i></button>
+  </header>
+  <div id="conn" class="conn" hidden>Reconnecting…</div>
+  <main class="layout">
+    <div id="boardWrap" class="boardwrap">
+      <div id="board3d" class="board3d"></div>
+      <div id="turnbar" class="turnbar" hidden><b></b></div>
+      <div id="ticker" class="ticker" aria-live="polite"></div>
+      <div class="viewbtns"><button id="btnView" class="icon" title="Reset the view (your side nearest)" aria-label="Reset view">⟲</button><button id="btnTop" class="icon" title="View from above" aria-label="Top view">⬇</button></div>
+      <div id="pool" class="pool" hidden aria-label="Your numbers"></div>
+      <div id="appBar" class="appbar" hidden><span>📱 Get the app</span><a id="appOpen" class="primary sm btnlike" href="#">Open in app</a><a class="sm btnlike" href="Ludo.apk" download="Ludo.apk">Download</a><button id="appX" class="icon sm" aria-label="Not now">✕</button></div>
+      <div id="heldBar" class="heldbar" hidden role="status"></div>
+      <button id="rollBtn" class="primary rollbtn" hidden>🎲 Roll</button>
+      <div id="boardBar" class="boardbar" hidden>
+        <button id="setupBtn" class="setupbtn">🎨 Colours &amp; rules</button>
+        <button id="startBtn" class="primary startbtn"></button>
+      </div>
+    </div>
+    <div id="scrim" class="scrim" hidden></div>
+    <aside id="side" class="side" aria-label="Game panel">
+      <div class="sidehead"><b>Game</b><span class="row"><button id="btnHow" class="icon" title="How to play" aria-label="How to play">❓</button><button id="btnClose" class="icon" title="Close" aria-label="Close the side panel">✕</button></span></div>
+      <div id="setupBox"></div>
+      <h3 class="sub" id="peopleH">People</h3>
+      <div id="players" class="players"></div>
+      <div id="reacts" class="reacts"><button>👍</button><button>😂</button><button>😮</button><button>😡</button><button>🎉</button><button>🎲</button></div>
+      <div class="tabs"><button id="tabLog" class="on">Game</button><button id="tabChat">Chat</button><button id="tabLb">🏆 Leaders</button></div>
+      <form id="chatForm" class="chatform" hidden><input id="chatText" maxlength="300" placeholder="Say something" autocomplete="off"><button class="primary sm">Send</button></form>
+      <div id="feed" class="feed"></div>
+      <p class="hint3d2">Drag the board to turn it · pinch or scroll to zoom</p>
+    </aside>
+  </main>
+</section>
+<div id="toasts" aria-live="polite"></div>
+
+<div id="askModal" class="modal" hidden role="alertdialog" aria-labelledby="askT">
+  <div class="mbox">
+    <h3 id="askT">⏳ Are you still playing?</h3>
+    <p>Your last moves ran out of time. If you don't answer in <b id="askLeft">45</b> seconds you leave this game (and lose 10 points).</p>
+    <button class="primary big" id="askHere">I'm still playing</button>
+    <button class="ghost" id="askQuit">Leave the game</button>
+  </div>
+</div>
+
+<div id="resModal" class="modal" hidden role="dialog" aria-labelledby="resT">
+  <div class="mbox">
+    <h3 id="resT">🏆 Game over</h3>
+    <div id="resBody"></div>
+    <div class="row wrap"><button class="primary grow" id="resClose">Close</button><button id="resLb">🏆 Leaderboard</button><button id="resShare">🔗 Share</button></div>
+  </div>
+</div>
+
+<div id="tutModal" class="modal" hidden role="dialog" aria-labelledby="tutT">
+  <div class="mbox tut">
+    <div class="tutart" id="tutArt" aria-hidden="true"></div>
+    <h3 id="tutT"></h3>
+    <p id="tutText"></p>
+    <div class="tutdots" id="tutDots"></div>
+    <div class="row"><button class="ghost" id="tutSkip">Skip</button><span class="grow"></span><button id="tutBack">Back</button><button class="primary" id="tutNext">Next</button></div>
+  </div>
+</div>
+
+<div id="lbModal" class="modal" hidden role="dialog" aria-labelledby="lbT">
+  <div class="mbox wide">
+    <div class="mhead"><h3 id="lbT">🏆 Leaderboard</h3><button class="icon" id="lbClose" aria-label="Close">✕</button></div>
+    <div class="seg" id="lbSeg"><button data-v="all" class="on">Everyone</button><button data-v="room">This room</button></div>
+    <div id="lbList" class="lb lbscroll"></div>
+    <details class="howpts"><summary>How points and trophies work</summary>
+      <p>Each game: last place 0, every place above it +10, the winner another +20. Each capture +2, each token home +1.
+      Games against bots only give half. Leaving a game, or not answering "Are you still playing?", costs 10.</p>
+      <div id="lbTrophies" class="trophies"></div>
+    </details>
+    <button id="lbShare2">🔗 Share the leaderboard</button>
+  </div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

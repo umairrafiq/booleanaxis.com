@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=1543cb877c">
+<link rel="stylesheet" href="style.css?v=7eafe40b5d">
 </head>
 <body>
 
@@ -107,7 +107,8 @@
       <div id="board3d" class="board3d"></div>
       <div id="turnbar" class="turnbar" hidden><b></b></div>
       <div id="ticker" class="ticker" aria-live="polite"></div>
-      <div class="viewbtns"><button id="btnView" class="icon" title="Reset the view (your side nearest)" aria-label="Reset view">⟲</button><button id="btnTop" class="icon" title="View from above" aria-label="Top view">⬇</button></div>
+      <div class="viewbtns"><button id="btnView" class="icon" title="Reset the view (your side nearest)" aria-label="Reset view">⟲</button><button id="btnTop" class="icon" title="View from above" aria-label="Top view">⬇</button><button id="btnReact" class="icon" title="React" aria-label="React" aria-expanded="false">😊</button></div>
+      <div id="reacts" class="reacts pop" hidden><button>👍</button><button>😂</button><button>😮</button><button>😡</button><button>🎉</button><button>🎲</button></div>
       <div id="pool" class="pool" hidden aria-label="Your numbers"></div>
       <div id="appBar" class="appbar" hidden><span>📱 Get the app</span><a id="appOpen" class="primary sm btnlike" href="#">Open in app</a><a class="sm btnlike" href="Ludo.apk" download="Ludo.apk">Download</a><button id="appX" class="icon sm" aria-label="Not now">✕</button></div>
       <div id="heldBar" class="heldbar" hidden role="status"></div>
@@ -123,11 +124,10 @@
       <div id="setupBox"></div>
       <h3 class="sub" id="peopleH">People</h3>
       <div id="players" class="players"></div>
-      <div id="reacts" class="reacts"><button>👍</button><button>😂</button><button>😮</button><button>😡</button><button>🎉</button><button>🎲</button></div>
       <div class="tabs"><button id="tabLog" class="on">Game</button><button id="tabChat">Chat</button><button id="tabLb">🏆 Leaders</button></div>
       <form id="chatForm" class="chatform" hidden><input id="chatText" maxlength="300" placeholder="Say something" autocomplete="off"><button class="primary sm">Send</button></form>
       <div id="feed" class="feed"></div>
-      <p class="hint3d2">Drag the board to turn it · pinch or scroll to zoom</p>
+      <p class="hint3d2" id="dragHint">Drag the board to turn it · pinch or scroll to zoom</p>
     </aside>
   </main>
 </section>
@@ -173,6 +173,6 @@
     <button id="lbShare2">🔗 Share the leaderboard</button>
   </div>
 </div>
-<script type="module" src="app.js?v=e749e908ba"></script>
+<script type="module" src="app.js?v=8be5164ee1"></script>
 </body>
 </html>

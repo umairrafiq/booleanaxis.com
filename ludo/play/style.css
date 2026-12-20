@@ -188,14 +188,20 @@ html, body { overflow: hidden; }
 .results h3 { margin: 0 0 4px; }
 .stand { display: flex; flex-direction: column; gap: 6px; }
 .srow.turn { background: rgba(255,255,255,.16); }
-.srow b { width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.srow b { width: 118px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .srow .bar { flex: 1; height: 8px; border-radius: 4px; background: rgba(0,0,0,.3); overflow: hidden; padding: 0; }
 .srow .bar i { display: block; height: 100%; }
 h3.sub { margin: 6px 0 0; font-size: 14px; color: var(--muted); font-weight: 600; }
 .players { display: flex; flex-direction: column; gap: 5px; }
-.prow .on { width: 9px; height: 9px; border-radius: 50%; background: #666; flex: none; }
+.prow .on, .srow .dot { width: 9px; height: 9px; border-radius: 50%; background: #666; flex: none; }
 .prow .on.y { background: #4caf50; }
 .reacts { display: flex; gap: 4px; }
+.reacts.pop { position: absolute; right: 48px; top: 138px; z-index: 4; background: rgba(20,14,40,.88); border-radius: 12px; padding: 4px; }
+.reacts.pop button { flex: none; width: 40px; }
+details.more { margin: 6px 0; }
+details.more > summary { cursor: pointer; color: var(--muted); font-size: 14px; padding: 4px 0; }
+details.more .row { margin-top: 4px; }
+.srow .dot.y { background: #43a047; }
 .reacts button { flex: 1; padding: 5px 0; font-size: 19px; }
 .tabs { display: flex; gap: 6px; }
 .tabs button { flex: 1; position: relative; }
