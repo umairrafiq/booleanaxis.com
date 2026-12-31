@@ -217,6 +217,10 @@ details.more .row { margin-top: 4px; }
 #toasts { position: fixed; left: 50%; bottom: calc(var(--sab) + 18px); transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; z-index: 20; pointer-events: none; }
 .toast { background: rgba(20,14,40,.95); border: 1px solid rgba(255,255,255,.2); padding: 8px 14px; border-radius: 10px; transition: opacity .5s; }
 .toast.bad { border-color: #ff6b6b; }
+button.danger { background: rgba(255,90,90,.16); border-color: #ff6b6b; color: #ffb3b3; font-weight: 700; }
+.endbtn { border-color: #ff6b6b !important; color: #ff8a8a; }
+.gamectl { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.gamectl button { min-height: 44px; }
 .toast.out { opacity: 0; }
 
 /* modals, leaderboard, results */
@@ -392,3 +396,4 @@ label.chk.rules a { color: inherit; text-decoration: underline; }
 .wsrow .ed { opacity: .6; }
 .rsum { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
 .rsum div { display: flex; gap: 8px; }
+#btnAuto.on { background: var(--accent, #ffc93c); color: #1b1230; border-color: transparent; }
