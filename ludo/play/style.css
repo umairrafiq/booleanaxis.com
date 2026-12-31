@@ -397,3 +397,19 @@ label.chk.rules a { color: inherit; text-decoration: underline; }
 .rsum { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
 .rsum div { display: flex; gap: 8px; }
 #btnAuto.on { background: var(--accent, #ffc93c); color: #1b1230; border-color: transparent; }
+
+/* 🎭 character picker */
+.mbox.chars { width: min(640px, 100%); }
+.chargrid h4 { margin: 10px 0 4px; font-size: 15px; color: var(--muted, #b9b0d8); }
+.cgroup { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; }
+.ctile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; min-height: 104px; border-radius: 12px;
+  background: rgba(255,255,255,.06); border: 2px solid transparent; color: inherit; font-size: 12px; cursor: pointer; }
+.ctile img { width: 72px; height: 72px; object-fit: contain; }
+.ctile span { line-height: 1.15; text-align: center; }
+.ctile.on { border-color: #ffd54f; background: rgba(255,213,79,.16); }
+.cpawn { width: 56px; height: 56px; margin: 8px 0; border-radius: 50%; display: grid; place-items: center; font-size: 28px; }
+.cmode { font-size: 14px; display: flex; gap: 6px; align-items: center; }
+.credits { font-size: 11px; }
+.charbox { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 12px; background: rgba(255,255,255,.06); }
+.charbox img, .charbox .cpawn { width: 40px; height: 40px; margin: 0; font-size: 20px; object-fit: contain; }
+.charbox .grow { font-size: 14px; }
