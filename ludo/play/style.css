@@ -371,9 +371,15 @@ label.chk.rules a { color: inherit; text-decoration: underline; }
 @keyframes sppop { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
 .confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 45; }   /* under dialogs and the special pop-up */
 /* rules wizard */
-.mbox.wiz { width: min(440px, 100%); gap: 12px; }
+.mbox.wiz { width: min(440px, 100%); gap: 12px; overflow: hidden; min-height: min(470px, 88dvh); }
+.mbox.wiz > * { flex-shrink: 0; }
 .mbox.wiz h4 { margin: 2px 0 0; font-size: 18px; }
-.wizbody { display: flex; flex-direction: column; gap: 8px; min-height: 300px; }
+/* the page scrolls inside on a short screen (Skylight's launcher frame), so it never runs under the buttons */
+.mbox.wiz > .wizbody { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.wizbody .setgrid { grid-template-columns: 1fr; gap: 6px; }
+.wizbody .csetb { padding: 6px 8px; }
+.wizbody .cface img { width: 34px; height: 34px; }
+.wizbody .csetb .cpawn { width: 30px; height: 30px; font-size: 16px; }
 .wcards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .wcard { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 8px; border-radius: 14px; text-align: center; }
 .wcard small { color: var(--muted); line-height: 1.3; }
