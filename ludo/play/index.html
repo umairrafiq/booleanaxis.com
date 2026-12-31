@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=533c3cbd24">
+<link rel="stylesheet" href="style.css?v=29b25a1b83">
 </head>
 <body>
 
@@ -164,15 +164,16 @@
   <div class="mbox wide">
     <div class="mhead"><h3 id="lbT">🏆 Leaderboard</h3><button class="icon" id="lbClose" aria-label="Close">✕</button></div>
     <div class="seg" id="lbSeg"><button data-v="all" class="on">Everyone</button><button data-v="room">This room</button></div>
+    <div class="seg" id="lbBy"><button data-by="points" class="on">🏆 Points</button><button data-by="kills">⚔️ Kills</button></div>
     <div id="lbList" class="lb lbscroll"></div>
     <details class="howpts"><summary>How points and trophies work</summary>
-      <p>Each game: last place 0, every place above it +10, the winner another +20. Each capture +2, each token home +1.
+      <p>Each game: last place 0, every place above it +10, the winner another +20. Each capture (kill) +5, each token home +1.
       Games against bots only give half. Leaving a game, or not answering "Are you still playing?", costs 10.</p>
       <div id="lbTrophies" class="trophies"></div>
     </details>
     <button id="lbShare2">🔗 Share the leaderboard</button>
   </div>
 </div>
-<script type="module" src="app.js?v=d42fc74e1d"></script>
+<script type="module" src="app.js?v=d6b116d8fc"></script>
 </body>
 </html>

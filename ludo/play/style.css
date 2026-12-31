@@ -413,3 +413,22 @@ label.chk.rules a { color: inherit; text-decoration: underline; }
 .charbox { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 12px; background: rgba(255,255,255,.06); }
 .charbox img, .charbox .cpawn { width: 40px; height: 40px; margin: 0; font-size: 20px; object-fit: contain; }
 .charbox .grow { font-size: 14px; }
+/* 🎭 character sets */
+.setgrid { display: grid; gap: 8px; }
+.csetb { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 8px 10px; border-radius: 12px; text-align: left; border: 2px solid transparent; background: rgba(255,255,255,.06); }
+.csetb.on { border-color: #ffd54f; background: rgba(255,213,79,.16); }
+.csetb[disabled] { opacity: 1; cursor: default; }
+.csetb .cname { font-weight: 700; }
+.cfaces { display: flex; flex-wrap: wrap; gap: 4px; }
+.cface { display: inline-grid; border-bottom: 4px solid; border-radius: 8px; background: rgba(255,255,255,.05); }
+.cface img { width: 48px; height: 48px; object-fit: contain; }
+.csetb .cpawn { width: 40px; height: 40px; margin: 0; font-size: 20px; }
+.cdice { padding: 10px 0; }
+.charbox .cfaces img, .charbox .cfaces .cpawn { width: 30px; height: 30px; font-size: 15px; }
+.charbox .grow { flex: 1 1 auto; }
+/* ⚔️ kills on the leaderboard and results */
+.kills { font-size: 13px; white-space: nowrap; color: var(--muted); }
+.kills.big { font-size: 16px; font-weight: 800; color: #ff8a80; }
+.lbrow .pt.small { font-size: 13px; min-width: 40px; }
+#lbBy { margin-top: 6px; }
+.rrow .kills { margin-left: auto; }
