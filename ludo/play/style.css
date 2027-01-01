@@ -438,3 +438,4 @@ label.chk.rules a { color: inherit; text-decoration: underline; }
 .lbrow .pt.small { font-size: 13px; min-width: 40px; }
 #lbBy { margin-top: 6px; }
 .rrow .kills { margin-left: auto; }
+.cworld { font-weight: 500; opacity: .75; font-size: .8em; }
